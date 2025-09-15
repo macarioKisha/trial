@@ -1,0 +1,22 @@
+<div class="container my-5">
+    <h1 class="text-center fw-bolder mb-4">{{ brandName | titlecase}}</h1>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-6 col-md-4 col-lg-3" *ngFor="let product of products">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold">{{ product.name }}</h6>
+                    <p class="card-text small text-muted">{{ product.description }}</p>
+                    <p class="fw-bold text-primary">₱{{ product.price }}</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button class="btn btn-danger btn-sm" (click)="addToCart(product)">Add to Cart</button> 
+                        <button class="btn btn-danger btn-sm" (click)="checkout(product)">Check out</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <button class="btn btn-primary" routerLink="/product-categories">Back to categories</button>
+    </div>
+</div>
